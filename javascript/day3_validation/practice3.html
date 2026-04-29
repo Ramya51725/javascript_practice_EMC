@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+        .error{
+            color: red;
+        }
+    </style>
+    <form id="form" novalidate>
+        <label for="pass">Password</label><br/>
+        <input type="password" id="pass" required minlength="8"><br/>
+        <span id="passerror" class="error"></span><br/>
+        <label for="confirm">Confirm password</label><br/>
+        <input  type="password" id="confirm" required><br/>
+        <span id="confirmerror" class="error"></span><br/>
+        <button type="submit" id="but">Submit</button>
+    </form>
+
+    <script>
+        var form = document.getElementById("form")
+        var password = document.getElementById("pass")
+        var confirmPassword = document.getElementById("confirm")
+
+        var passerror = document.getElementById("passerror")
+        var confirmerror = document.getElementById("confirmerror")
+
+        form.addEventListener("submit",(event)=>{
+            if(!password.checkValidity()){
+                if (password.validity.valueMissing){
+                    passerror.textContent = "password is required"
+                }
+                else if(password.validity.tooShort){
+                    passerror.textContent = `Password must be at least 8 characters long!`
+                }
+                else{
+                    passerror.textContent = ""
+                }
+                event.preventDefault()
+            }
+
+            if (password.value !== confirmPassword.value){
+                confirmerror.textContent = `password do not match ` 
+                event.preventDefault()
+            }
+            else{
+                confirmerror.textContent = ""
+            }
+        })
+
+
+        password.addEventListener("input" ,()=>{
+            if (password.validity.tooShort){
+                passerror.textContent = `you entered ${password.value.length} must be 8 character`
+            }
+            else{
+                passerror.textContent = ""
+            }
+        })
+
+        confirmPassword.addEventListener("input",()=>{
+            if (password.value !== confirmPassword.value){
+                confirmerror.textContent = `Password do not match`
+            }
+            else{
+                confirmerror.textContent = ""
+            }
+        })
+    </script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Add two numbers</h1>
+    <input id="one">
+    <input id="two">
+    <button onclick="total()">Add</button>
+    <p id = "three">Result</p>
+    <script>
+        var num1 = document.getElementById("one")
+        var num2 = document.getElementById("two")
+        var num3 = document.getElementById("three")
+
+        function total () {
+            v1 = num1.value 
+            v2 = num2.value 
+            sum = Number(v1) + Number(v2) 
+            num3.textContent = sum 
+        }
+    </script>
+</body>
+</html>

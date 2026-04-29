@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+        .circle{
+            width: 70px;
+            height: 70px;
+            border-radius: 10px;
+            border: 2px solid black;
+            margin:10px;
+            background-color: white;
+        }
+        .but{
+            padding: 10px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+        .blue{
+            background-color: lightblue;
+        }
+        .pink{
+            background-color:pink;
+
+        }
+        .yellow{
+            background-color: yellow;
+        }
+    </style>
+    <div id = "container"> 
+    <h1>create box and change the color</h1>
+    <button class="but" onclick="change()">Create</button>
+    <button class="but" onclick="blue()">Blue</button>
+    <button class="but" onclick="pink()">Pink</button>
+    <button class="but" onclick="yellow()">Yellow</button>
+    </div>
+
+    <script>
+        var num1 = document.getElementById("container")
+            var new_box = document.createElement("div")
+
+        function change(){
+            new_box.textContent = "hello change my color"
+            new_box.classList.add("circle")
+            num1.appendChild(new_box)
+        }
+        function blue(){
+            if (new_box){
+             new_box.classList.add("blue")
+            }
+        }
+        function yellow(){
+            if (new_box){
+             new_box.classList.add("yellow")
+            }
+        }
+        function pink(){
+            if (new_box){
+             new_box.classList.add("pink")
+            }
+        }
+    </script>
+</body>
+</html>

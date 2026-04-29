@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <link rel="stylesheet" href="../calculater/style.css" />
+    <form class="calculater">
+      <div class="form_group">
+        <input>
+      </div>
+      <div class="form_group">
+        <button type="button" onclick="add('%')" >%</button >
+        <button type="button" onclick="cancel()">C</button  >
+        <button type="button" onclick="del()">Del</button >
+        <button type="button" onclick="add('/')">/</button >
+      </div>
+      <div class="form_group">
+        <button type="button" onclick="add('1')" >1</button >
+        <button type="button" onclick="add('2')">2</button >
+        <button type="button" onclick="add('3')">3</button >
+        <button type="button" onclick="add('+')">+</button >
+      </div>
+      <div class="form_group">
+        <button type="button" onclick="add('4')">4</button >
+        <button type="button" onclick="add('5')">5</button >
+        <button type="button" onclick="add('6')">6</button >
+        <button type="button" onclick="add('-')">-</button >
+      </div>
+      <div class="form_group">
+        <button type="button" onclick="add('7')">7</button >
+        <button type="button" onclick="add('8')">8</button >
+        <button type="button" onclick="add('9')">9</button >
+        <button type="button" onclick="add('*')">*</button >
+      </div>
+      <div class="form_group">
+        <button type="button" onclick="add('00')">00</button>
+        <button type="button" onclick="add('0')">0</button >
+        <button type="button" onclick="add('.')">.</button >
+        <button type="button" class="evaluater" onclick="total()">=</button >
+      </div>
+    </form>
+    <script src="../calculater/script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,113 @@
+<!-- <h1 id="one">Hello</h1>
+<button onclick="change()">change</button>
+
+<script>
+    var val= document.getElementById("one")
+    
+    function change(){
+        val.textContent = "Bye"
+    }
+</script> -->
+
+
+
+
+
+
+<!-- <input id = "one" >
+<input id = "two" >
+<button onclick="tot() ">ADD</button>
+<p id="result">Result is</p>
+
+<script>
+    var box1 = document.getElementById("one")
+    var box2 = document.getElementById("two")
+    var tree = document.getElementById("result")
+
+
+    
+    function tot(){
+        num1 = Number(box1.value)
+        num2 = Number(box2.value)
+        total = num1 + num2 
+        tree.textContent = total 
+    }
+
+</script> -->
+
+
+
+
+
+
+<!-- one way -->
+
+<!-- <h1 id="one">Heading</h1>
+<p>This is first paragraph</p>
+<p>This is second paragraph</p>
+<p>This is third paragraph</p>
+<button onclick="change()">Change</button>
+
+<script>
+    var num = document.getElementById("one") 
+    var paras = document.querySelectorAll("p")
+    
+    function change(){
+        num.textContent = "This is new heading"
+
+        paras.forEach((i,index )=> {
+            if (index%2 == 0){
+                i.textContent = "This  one is even para"
+            }
+            else{
+                i.textContent = "This  one is odd para"
+            }
+            
+        });
+    }
+</script> -->
+
+
+
+
+
+
+<!-- another way -->
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id ="one">Heading</h1>
+    <p>Hello welcome to javascript</p>
+    <p>This is your first class </p>
+    <p>i will teach you the basic</p>
+    <button>Change the content</button>
+
+    <script>
+        var num1 = document.getElementById("one")
+        var para = document.querySelectorAll("p")
+        var para_parent = document.querySelector("body")
+        var num2 = document.querySelector("button")
+
+        num2.addEventListener( "click" , () => {
+           var new_para = document.createElement("p")
+           new_para.textContent = "this is new para"
+           para_parent.appendChild(new_para)
+           num1.textContent = "New heading"
+           para.forEach((i,index) => {
+            if (index%2==0){
+                i.textContent = "This is your second class"
+            }
+            else{
+                i.textContent = "i will teach the advance"
+            }
+           })
+        })
+    </script>
+</body>
+</html> -->

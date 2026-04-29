@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .form{
+        text-align: center;
+    }
+    span{
+        color: red;
+    }
+
+</style>
+<body>
+    <div class="form">
+        <h1>Sign Up Form</h1>
+        <form id="signupform">
+            <label name="email">Email:</label><br/>
+            <input type="email" id="email" /><br/>
+            <span id="emailerror"></span><br/>
+            
+            <label for="userid">Userid</label><br/>
+            <input type="text" id="userid" require><br/>
+            <span id ="useriderror"></span><br/>
+
+            <label name="pass">Password:</label><br/>
+            <input type="password" id="pass" require ><br/>
+            <span id="passworderror"></span><br/>
+            
+            <label name="confirm">Conform Password:</label><br/>
+            <input type="password" id="confirm"><br/>
+            <span id="confirmpasserror"></span><br/>
+
+            <button type="submit" >signup</button>
+        </form>
+    </div>
+    <script>
+       
+       var email = document.getElementById("email")
+       var userid = document.getElementById("userid")
+       var password = document.getElementById("pass")
+       var confirmPassword = document.getElementById ("confirm")
+
+       var emailerror = document.getElementById("emailerror")
+       var useriderror = document.getElementById("useriderror")
+       var passworderror = document.getElementById("passworderror")
+       var confirmerror = document.getElementById("confirmpasserror")
+
+       email.addEventListener("input" , function(){
+        if (!email.value){
+            emailerror.textContent = "email must be entered"
+        }
+        else{
+            emailerror.textContent = ""
+        }
+       })
+
+       userid.addEventListener("input",function(){
+        if (!userid.value){
+            useriderror.textContent = "userid must be 5 character"
+        }
+        else if (userid.value.length < 5){
+            useriderror.textContent = `you entered only ${userid.value.length} must be 5`
+        }
+        else{
+            useriderror.textContent = ""
+        }
+       })
+
+       password.addEventListener("input",function(){
+        if (!password.value){
+            passworderror.textContent = "password must be 8 character"
+        }
+        else if(password.value.length < 8){
+            passworderror.textContent = `your password is ${password.value.length} must be 8`
+        }
+        else{
+            passworderror.textContent = ""
+        }
+       })
+
+       confirmPassword.addEventListener("input" , function(){
+        if (confirmPassword.value !== password.value){
+            confirmerror.textContent = "password do not match"
+        }
+        else{
+            confirmerror.textContent = ""
+        }
+       })
+
+       
+    </script>
+</body>
+</html>

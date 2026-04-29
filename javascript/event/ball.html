@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+        .ball{
+            width: 100px;
+            height: 100px;
+            border-radius: 50px;
+            border: 3px solid black;
+            margin: 10px;
+            font-weight: bold;
+            text-align: center;
+            align-items: center;
+            align-content: center;
+            background-color: pink;
+        }
+        .ball1{
+            width: 100px;
+            height: 100px;
+            border-radius: 50px;
+            border: 3px solid black;
+            margin: 10px;
+            font-weight: bold;
+            text-align: center;
+            align-items: center;
+            align-content: center;
+            background-color:lightblue;
+        }
+        .but{
+            margin-bottom: 20px;
+            font-weight:bold ;
+            padding: 10px;
+            border-radius: 20px;
+        }
+    </style>
+    <div id = "container">
+        <h1>welcome to click ball game</h1>
+        <button  class = "but" onclick="add()">Get pink ball</button><br/>
+        <button  class = "but" onclick="add1()">Get blue ball</button><br/>
+        <button   class = "but" onclick="remove()">remove ball</button>
+    </div>
+    <script>
+        var box = document.getElementById("container")
+        function add(){
+            new_box = document.createElement("div")
+            new_box.textContent = "play with me"
+            new_box.classList.add("ball")
+            box.appendChild(new_box)
+        }
+        function add1(){
+            new_box = document.createElement("div")
+            new_box.textContent = "play with me"
+            new_box.classList.add("ball1")
+            box.appendChild(new_box)       
+        }
+        function remove(){
+            rem_box = document.querySelector(".ball:last-child")
+            rem_box1 = document.querySelector(".ball1:last-child")
+            if (rem_box){
+                box.removeChild(rem_box)
+            }
+            else if (rem_box1){
+                box.removeChild(rem_box1)
+            }
+            else{
+                alert("No boxes left")
+            }
+        }
+    </script>
+</body>
+</html>

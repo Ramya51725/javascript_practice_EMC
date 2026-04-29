@@ -1,0 +1,62 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+        button{
+           border: 2px solid black;
+           border-radius: 10px;
+           padding: 10px;
+        }
+    </style>
+    <h1 id="one">Name</h1>
+    <button id = "num1" onclick="two()">Ramya</button>
+    <button id = "num2" onclick="three()">Saru</button>
+    <button id = "num3" onclick="four()">Pratee</button>
+    <script>
+         var sum = document.getElementById("one")
+         var sum1 = document.getElementById("num1")
+         var sum2 = document.getElementById("num2")
+         var sum3 = document.getElementById("num3")
+         function two(){
+            sum.textContent = sum1.textContent
+         }
+         function three(){
+            sum.textContent = sum2.textContent
+         }
+         function four(){
+            sum.textContent = sum3.textContent
+         }
+    </script>
+    
+</body>
+</html> -->
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Document</title>
+</head>
+<body>
+   <h1 id="one">Text</h1>
+   <button onclick="change(event)">Ramya</button>
+   <button onclick="change(event)">Saru</button>
+   <button onclick="change(event)">Pratee</button>
+
+   <script>
+      var sum = document.getElementById("one")
+
+      function change(event){
+         sum.textContent = event.target.textContent
+      }
+   </script>
+</body>
+</html>

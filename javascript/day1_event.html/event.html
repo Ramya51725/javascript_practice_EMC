@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=<device-width>, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="one">Heading</h1>
+    <p>welcome to learn javascript</p>
+    <p>This is your first class </p>
+    <p>Today we are going to see basics</p>
+    <button id = "two">Change content</button>
+    
+    <script>
+        var num1 = document.getElementById("one")
+        var num3 = document.querySelectorAll("p")
+        var num2 = document.getElementById("two")
+        var parent  = document.querySelector("body")
+
+        num2.addEventListener( "click" , () => {
+            num1.textContent = "New heading"
+            
+            num3.forEach((i,val) => {
+                if (val%2 == 0){
+                    i.textContent = "This is even para"
+                }
+                else{
+                    i.textContent = "this is odd para"
+                }
+            })
+            var new_para = document.createElement("p")
+            new_para.textContent = "this is new para"
+            parent.appendChild(new_para)
+        })
+    </script>
+</body>
+</html>

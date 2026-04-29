@@ -1,0 +1,52 @@
+<form id="signupForm">
+  <label for="password">Password:</label>
+  <input type="password" id="password" required minlength="8">
+  <span id="passwordError"></span>
+
+  <label for="confirmPassword">Confirm Password:</label>
+  <input type="password" id="confirmPassword" required>
+  <span id="confirmPasswordError"></span>
+
+  <button type="submit">Sign Up</button>
+
+  <script>
+    const form = document.getElementById("signupForm");
+const password = document.getElementById("password");
+const confirmPassword = document.getElementById("confirmPassword");
+const passwordError = document.getElementById("passwordError");
+const confirmPasswordError = document.getElementById("confirmPasswordError");
+
+form.addEventListener("submit", function(event) {
+    // 1. முதலில் page reload தடுக்க event.preventDefault() செய்கிறோம்
+    event.preventDefault();
+
+    // 2. ஏற்கனவே உள்ள errors reset செய்கிறோம்
+    passwordError.textContent = "";
+    confirmPasswordError.textContent = "";
+
+    let valid = true; // flag to track validation
+
+    // 3. Password validation
+    if (!password.checkValidity()) {
+        if (password.validity.valueMissing) {
+            passwordError.textContent = "Password is required!";
+        } else if (password.validity.tooShort) {
+            passwordError.textContent = "Password must be at least 8 characters long!";
+        }
+        valid = false;
+    }
+
+    // 4. Confirm password validation
+    if (password.value !== confirmPassword.value) {
+        confirmPasswordError.textContent = "Passwords do not match!";
+        valid = false;
+    }
+
+    // 5. எல்லா validation-களும் சரியானால் form-ஐ manually submit செய்கிறோம்
+    if (valid) {
+        form.submit(); // This will send the form normally
+    }
+});
+
+  </script>
+</form>

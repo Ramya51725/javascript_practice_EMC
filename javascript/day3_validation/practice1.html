@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form id="form" novalidate>
+        <label>Username</label>
+        <input type="text" id="user" required><br/>
+        <span id="error"></span>
+        <button type="submit" id="sub">Submit</button>
+    </form>
+
+    <script>
+        var user = document.getElementById("user")
+        var usererror = document.getElementById("error")
+        var form = document.getElementById("form")
+        var submit = document.getElementById("sub")
+
+        form.addEventListener("submit" ,(event)=>{
+            if(!user.checkValidity()){
+                usererror.textContent = "Username is required!"
+            }
+            else{
+                usererror.textContent  = ""
+            }
+            event.preventDefault()
+        })
+    </script>
+</body>
+</html>

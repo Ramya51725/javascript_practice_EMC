@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOM Manipulation Example</title>
+</head>
+<body>
+  <h1 id="header">Hello World</h1>
+  <div id="myparas"> ..............
+  <p>This is the first paragraph.</p>
+  <p>This is the second paragraph.</p>
+  <p>This is the third paragraph</p>
+  </div>
+  <button id="changeText">Change Text</button>
+
+  <script>
+    // Getting references to DOM nodes
+    const header = document.getElementById("header");
+    const paragraphs = document.querySelectorAll("p");
+    const button = document.getElementById("changeText");  
+    const paras_parent = document.querySelector("body"); 
+    // Manipulating DOM content
+    
+    button.addEventListener("click", () => {
+      header.textContent = "Another heading";
+      const new_para = document.createElement("p")
+      new_para.textContent = "This is a new paragraph";
+      paras_parent.appendChild(new_para);
+      
+      list_integers = ["Arjun", "ramya", "Sriraja", "Deepika"]
+      list_integers.forEach((item, i) => {
+        console.log(`The item ${i + 1} is ${item}`) // Template string
+
+      });
+      paragraphs.forEach((para, index) => {
+        if (index % 2 == 0) {
+            
+            para.textContent = `This is an even tag`
+        }
+        else {
+            para.textContent = `This is an odd tag`
+        };
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Asynchronous and synchronous</h1>
+    <button onclick="load_data()">Check</button>
+    <P id="out">Load data...</P>
+
+    <script>
+        var output = document.getElementById("out")
+
+        function fetchdata(){
+            return new Promise ((resolve,reject) =>{
+                setTimeout(()=>{
+                    var success = Math.random() > 0.5 
+                    if (success){
+                        resolve ("Data loaded successfully")
+                    }
+                    else{
+                        reject ("data failed to fetch")
+                    }
+                },2000)
+            })
+        }
+
+        async function load_data(){
+            try{
+            var result = await fetchdata()
+                output.textContent = result
+        }
+        catch(e){
+            output.textContent=  "error:  " + e
+        }
+    }
+
+    </script>
+</body>
+</html>

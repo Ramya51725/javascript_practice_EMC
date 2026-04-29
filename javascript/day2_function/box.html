@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boxes</title>
+</head>
+<body>
+    <style>
+        .box{
+            border: 1px solid black;
+            border-radius:50px ;
+            color: black;
+            background-color: pink;
+            margin: 20px;
+            width: 100px;
+            height: 100px;
+            text-align: center;
+            align-items: center;
+            align-content: center;
+        }
+    </style>
+    <div id="container">
+        <h1>Hello welcome to JavaScript</h1>
+        <button id="one">Click and get ball</button>
+        <button id ="two">Remove the ball</button>
+    </div>
+    <script>
+        var num1 = document.getElementById("one")
+        var num2 = document.getElementById("two")
+        var sum = document.getElementById("container")
+        num1.addEventListener("click" ,() =>{
+            var circle = document.createElement("div")
+            circle.textContent = "play with me"
+            circle.classList.add("box")
+            sum.appendChild(circle)
+        })
+        num2.addEventListener("click",() =>{
+            remove_circle = document.querySelector(".box:last-child")
+            if (remove_circle){
+                sum.removeChild(remove_circle)
+            }
+            else{
+                alert(`No boxes are left`)
+            }
+        })
+    </script>
+</body>
+</html>

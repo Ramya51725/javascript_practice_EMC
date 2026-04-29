@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+        .error{
+           color: red;
+        }
+    </style>
+    <form id="form" novalidate>
+        <label for="email">Mail</label><br/>
+        <input type="email" id="email" required><br/>
+        <span id="mailerror" class="error"></span><br/>
+
+        <label for="user">User</label><br/>
+        <input type="text" id="user" minlength="5" required><br/>
+        <span id="usererror" class="error"></span><br/>
+
+        <label for="pass">Password</label><br/>
+        <input type="password" id="pass" minlength="8" required><br/>
+        <span id="passerror" class="error"></span><br/>
+
+        <label for="confirm">Confirm password</label><br/>
+        <input type="password" id="confirm" required><br/>
+        <span id="confirmerror" class="error"></span><br/>
+
+        <button type="submit" id="but">Save</button><br/>
+    </form>
+
+    <table id="table" border>
+        <thead>
+                <tr>
+                    <td>Mail</td>
+                    <td>User</td>
+                    <td>Password</td>
+                    <td>Confirm passowrd</td>
+                    <td>Action</td>
+                </tr>
+        </thead>
+    </table>
+
+    <script>
+        var form = document.getElementById("form")
+        var email = document.getElementById("email")
+        var user = document.getElementById("user")
+        var password = document.getElementById("pass")
+        var confirmpass  = document.getElementById("confirm")
+        var button = document.getElementById("but")
+        var table = document.getElementById("table")
+
+       var mailerror = document.getElementById("mailerror")
+       var usererror = document.getElementById("usererror")
+       var passerror = document.getElementById("passerror")
+       var confirmerror = document.getElementById("confirmerror")
+
+
+       form.addEventListener("submit",(event)=>{
+        if(!email.checkValidity()){
+            if(email.validity.valueMissing){
+                mailerror.textContent = "Email is required"
+            }
+            else if(email.validity.typeMismatch){
+                mailerror.textContent = "Enter a valid email"
+            }
+            else{
+                mailerror.textContent = ""
+            }
+            event.preventDefault()
+        }
+
+        if(!user.checkValidity()){
+            if (user.validity.valueMissing){
+                usererror.textContent = "User is required"
+            }
+            else if(user.validity.tooShort){
+                usererror.textContent = "user must be 5 character"
+            }
+            else{
+                usererror.textContent = ""
+            }
+            event.preventDefault()
+        }
+        
+        if(!password.checkValidity()){
+            if(password.validity.valueMissing){
+                passerror.textContent = "password is required"
+            }
+            else if(password.validity.tooShort){
+                passerror.textContent = "Password must be 8 character"
+            }
+            else{
+                passerror.textContent = ""
+            }
+            event.preventDefault()
+        }
+
+        if(!confirmpass.checkValidity()){
+            if (password.value !== confirmpass.value){
+                confirmerror.textContent = "password do not match"
+            }
+            else{
+                confirmerror.textContent = ""
+            }
+            event.preventDefault()
+        }
+
+
+       var new_list = document.createElement("tr")
+       new_list.innerHTML = `
+       <td>${email.value}</td>
+       <td>${user.value}</td>
+       <td>${password.value}</td>
+       <td>${confirmpass.value}</td>
+       <td><button  onclick = "del()">Delete</button></td>
+       `
+       table.appendChild(new_list)
+       form.reset()
+       event.preventDefault()
+    })
+    
+
+    email.addEventListener("input" ,()=>{
+        if(email.validity.valueMissing){
+          mailerror.textContent = "email is required"
+        }
+        else{
+            mailerror.textContent = ""
+        }
+    })
+
+    user.addEventListener("input" , ()=>{
+        if(user.validity.valueMissing){
+            usererror.textContent = "user must be 5 character"
+        }
+        else if(user.validity.tooShort){
+            usererror.textContent = `your value is ${user.value.length} must be 5`
+        }
+        else{
+            usererror.textContent = ""
+        }
+    })
+
+    password.addEventListener("input" , ()=>{
+        if(password.validity.valueMissing){
+            passerror.textContent = "password must be 8 character"
+        }
+        else if(password.validity.tooShort){
+            passerror.textContent = `your value is ${password.value.length} must be 8`
+        }
+        else{
+            passerror.textContent = ""
+        }
+    })
+
+    confirmpass.addEventListener("input",()=>{
+        if(password.value !== confirmpass.value){
+            confirmerror.textContent = "password do not match"
+        }
+        else{
+            confirmerror.textContent = ""
+        }
+    })
+
+    function del(){
+         event.target.parentElement.parentElement.remove()
+    }
+     
+    
+
+    </script>
+</body>
+</html>

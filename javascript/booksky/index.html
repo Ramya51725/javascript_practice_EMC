@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/booksky/style.css" />
+
+</head>
+<body>
+    <nav>
+        <h1>Booksky</h1>
+    </nav>
+    <div class="container">
+         <div class="book_container">
+           <h2>Iragasiyam</h2>
+           <h5>Robert</h5>
+           <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Maxime sint repellat aspernatur eligendi molestias itaque alias ipsam. Iure culpa officiis perspiciatis hic, corporis odio ad ea provident neque natus laborum!</p> 
+           <button onclick="delete_book(event)">Delete</button>
+         </div>
+    </div>
+    <div class="popupoverlay"></div>
+    <div class="popupbox">
+        <h2>Add book</h2>
+        <form id="form">
+            <input type="text" placeholder="Book Title" id="book_title"/>
+            <input type="text" placeholder=" Book Author" id="book_author">
+            <textarea placeholder="Short Description" id="book_desc"></textarea>
+            <button   type="button" id="add_book">Add</button>
+            <button class="cancel_popup">Cancel</button> 
+        </form>
+    </div>
+    <button id="add_pop_btn">+</button>
+    <script src="/booksky/script.js"></script>
+</body>
+</html>

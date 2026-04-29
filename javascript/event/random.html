@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Guess the number from 1 to 10 </h1>
+    <input id ="one">
+    <button onclick="check()">Check</button>
+    <h3 id ="final">result:</h3>
+    <h3 id = "number">Score:10</h3>
+    <script>
+        var num = document.getElementById("one")
+        var num1 = document.getElementById("final")
+        var num3 = document.getElementById("number")
+        var score = 10
+        function check(){
+            var sum = Math.random()
+            var number = Math.floor(sum*10)+1 
+            var user = num.value 
+            if (Number(user) == number){
+               num1.textContent = "Yes your correct"
+               alert("won")
+            }
+            else{
+                 score = score - 1 
+                num3.textContent = "Score:"+score
+                num1.textContent = "Try again!"
+                if (score == 0){
+                    alert ("you loose the game")
+                }
+            }
+        }
+    </script>
+</body>
+</html>

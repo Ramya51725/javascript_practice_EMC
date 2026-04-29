@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <button id="addbtn">Add</button>
+  <button id="rembtn">Remove</button>
+  <table>
+    <thead>
+      <th>Name</th>
+      <th>Mark</th>
+    </thead>
+    <tbody id="table"></tbody>
+  </table>
+  <script>
+    var add = document.getElementById("addbtn")
+    var remove = document.getElementById("rembtn")
+    var tbody = document.getElementById("table")
+
+    var names = ["pratee","saru","ramya","pavi","gopi"]
+    var marks = [90,80,70,60,50]
+    var index = 0
+
+    add.addEventListener("click",function(){
+       name = names[index]
+       mark = marks[index]
+       if (index < names.length){
+        var tr = document.createElement("tr")
+        tr.innerHTML = `<td>${name}</td><td>${mark}</td>`
+        tbody.appendChild(tr)
+        index = index +1
+       }
+       else{
+        alert("All student added")
+       }
+    remove.addEventListener("click",function(){
+      tbody.removeChild(index)
+    })
+    })
+  </script>
+</body>
+</html>

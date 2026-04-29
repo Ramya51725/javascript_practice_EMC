@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+        #container{
+            text-align: center;
+            margin-bottom: 20px;  
+        }
+        table{
+            text-align: center;
+            margin-left: 650px;
+        }
+        .color{
+            color: red;
+        }
+    </style>
+    <div id="container">
+        <h1>Information</h1>
+        <form id="form">
+            <label for ="name">Name:</label>
+            <input type="text" id="name" required><br/>
+            <span id="nameerror"></span>
+            <label for ="age">Age:</label>
+            <input type="number" id="age" required><br/>
+            <span id="ageerror"></span>
+            <label for ="gender">Gender:</label>
+            <input type="text" id="gender" required><br/>
+            <label for ="course">Course:</label>
+            <input type="text" id="course" required><br/>
+            <label for ="mail">Email:</label>
+            <input type="email" id="mail" required><br/><br/>
+            <button id="button" >Save</button>
+        </form>
+    </div>
+    <div>
+        <table id="values"  border>
+            <thead>
+                <tr>
+                <td>Name</td>
+                <td>Age</td>
+                <td>Gender</td>
+                <td>Course</td>
+                <td>Mail</td>
+                <td>Action</td>
+                </tr>
+            </thead>
+        </table>
+    </div>
+
+    <script>
+        var form = document.getElementById("form")
+        var button = document.getElementById("button")
+        var table = document.getElementById("values")
+        
+        var names = document.getElementById("name")
+        var age = document.getElementById("age")
+        var gender = document.getElementById("gender")
+        var course =  document.getElementById("course")
+        var mail = document.getElementById("mail")
+        va
+
+
+
+        button.addEventListener  ("click" ,(event) => {
+        event.preventDefault()
+           var new_row = document.createElement("tr")
+           new_row.innerHTML =
+           `<td>${names.value}</td>
+            <td>${age.value}</td>
+            <td>${gender.value}</td>
+            <td>${course.value}</td>
+            <td>${mail.value}</td>
+            <td><button onclick="del(event)">Delete</button></td>`
+           table.appendChild(new_row)
+           form.reset()
+           
+        }) 
+
+        function del(event){
+            event.target.parentElement.parentElement.remove()
+        }
+
+        
+    </script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!-- exercise 2 -->
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <h1 id="title">Hello world</h1>
+</body>
+</html>
+
+<script>
+  var num = document.getElementById("title")
+  num.textContent = "Bye World"
+  console.log(num.textContent)
+</script> -->
+
+
+
+
+<!-- exercise 1
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <h1 id = "two">Hello</h1>
+</body>
+</html>
+
+
+<script>
+    var num = document.getElementById("two")
+    num.textContent = "bye"
+    console.log(num.textContent)
+</script> -->
+
+
+
+
+<!-- 
+ Exxercise 4 
+
+
+<form>
+    <label for="num1" >Number1</label>
+    <input  type="number" id="num1" value="1"><br/>
+    <label for="num2">Number1</label>
+    <input  type="number" id="num2" value="3">
+    <button type="button" onclick="sum()">Total</button>
+    <p id="result">Result</p>
+</form>
+
+<script>
+    //selecting input box 1
+    //selecting input box 2
+    var box1=document.getElementById("num1")
+    var box2=document.getElementById("num2")
+    // selecting result box 
+    var total=document.getElementById("result")
+    
+    var box1value=Number(box1.value)
+    var box2value=Number(box2.value)
+    var total=box1value+box2value
+    console.log(total)
+
+    function sum()
+    {
+      result.textContent=total
+    }
+    
+</script> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOM Manipulation Example</title>
+</head>
+<body>
+  <h1 id="header">Hello World</h1>
+  <p>This is the first paragraph.</p>
+  <p>This is the second paragraph.</p>
+  <button id="changeText">Change Text</button>
+
+  <script>
+    // Getting references to DOM nodes
+    const header = document.getElementById("header");
+    const paragraphs = document.querySelectorAll("p");
+    const button = document.getElementById("changeText");
+
+    // Manipulating DOM content
+    button.addEventListener("click", () => {
+      header.textContent = "New Heading";
+      paragraphs.forEach((para, index) => {
+        para.textContent = `Paragraph ${index + 1} changed!`;
+      });
+    });
+  </script>
+</body>
+</html>

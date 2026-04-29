@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input id="info">
+    <button onclick="add()">Add</button>
+    <ul id="cont">
+        <li>Hello<button onclick="del(event)">Delete</button></li>
+    </ul>
+
+    <script>
+
+        var container = document.getElementById("cont")
+        var input = document.getElementById("info")
+
+        function add(){
+            if (input.value ===""){
+                alert("Enter your work")
+            }
+            else{
+            var new_list = document.createElement("li")
+            new_list.innerHTML= input.value + "<button onclick ='del(event)'>Delete</button>"
+            container.append(new_list)
+            input.value = ""
+            }
+        }
+        function del(event){
+            event.target.parentElement.remove()
+        }
+    </script>
+</body>
+</html>
